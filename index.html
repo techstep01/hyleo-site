@@ -1,6 +1,196 @@
 <!DOCTYPE html>
-<html>
-<body style="background:black;color:white;font-size:40px;padding:40px;">
-HELLO FROM HYLEO
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyleo</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui,Arial,sans-serif;
+  background:#0b1220;
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  min-height:90vh;
+  background:
+    linear-gradient(rgba(10,20,40,.75),rgba(10,20,40,.9)),
+    url("https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
+  display:flex;
+  align-items:center;
+  padding:80px;
+}
+
+.hero-content{
+  max-width:700px;
+}
+
+.brand{
+  letter-spacing:4px;
+  color:#9fb7ff;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:3.2rem;
+  margin:0;
+}
+
+.tagline{
+  margin-top:15px;
+  color:#cfd9ff;
+  font-size:1.2rem;
+}
+
+/* SCROLL BAR */
+
+.scroll{
+  background:white;
+  color:#0b1220;
+  overflow:hidden;
+  padding:25px 0;
+}
+
+.track{
+  display:flex;
+  gap:40px;
+  animation:move 22s linear infinite;
+  padding-left:100%;
+}
+
+.track span{
+  font-weight:600;
+  white-space:nowrap;
+}
+
+@keyframes move{
+  to{transform:translateX(-200%)}
+}
+
+/* CARDS */
+
+.section{
+  padding:80px;
+  background:#f4f7ff;
+  color:#0b1220;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+}
+
+.card{
+  background:white;
+  padding:32px;
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(0,0,0,.1);
+  font-weight:600;
+}
+
+/* CONTACT */
+
+.contact{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:white;
+  color:#0b1220;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.dropdown{
+  display:none;
+  position:fixed;
+  top:70px;
+  right:20px;
+  background:white;
+  color:#0b1220;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+
+.dropdown a{
+  display:block;
+  margin:8px 0;
+  color:#0b1220;
+  text-decoration:none;
+  font-weight:600;
+}
+
+footer{
+  padding:50px;
+  text-align:center;
+  font-size:.85rem;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contact" onclick="toggleContact()">Contact</div>
+
+<div class="dropdown" id="contactBox">
+  <a href="mailto:rockybdraughon@gmail.com">rockybdraughon@gmail.com</a>
+  <a href="tel:+13037255669">303-725-5669</a>
+</div>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="brand">Hyleo</div>
+    <h1>Bringing concepts to market.</h1>
+    <div class="tagline">
+      Advanced materials • formulation • scale-up
+    </div>
+  </div>
+</section>
+
+<section class="scroll">
+  <div class="track">
+    <span>Cosmetics & Personal Care</span>
+    <span>Polymer Packaging</span>
+    <span>Coatings</span>
+    <span>Nanomaterials</span>
+    <span>Thin Films</span>
+    <span>Composites</span>
+    <span>Colloids</span>
+    <span>Advanced Manufacturing</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid">
+    <div class="card">Formulation Development</div>
+    <div class="card">Advanced Materials Engineering</div>
+    <div class="card">Process Optimization</div>
+    <div class="card">Scale-Up & QC Systems</div>
+    <div class="card">Coatings & Functional Films</div>
+    <div class="card">Colloids & Dispersions</div>
+  </div>
+</section>
+
+<footer>
+  Hyleo — Materials Development & Applied Chemistry
+</footer>
+
+<script>
+function toggleContact(){
+  const box=document.getElementById("contactBox");
+  box.style.display = box.style.display==="block" ? "none" : "block";
+}
+</script>
+
 </body>
 </html>
